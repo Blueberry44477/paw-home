@@ -21,6 +21,11 @@ const router = createRouter({
       component: () => import('@/pages/favorites').then((m) => m.FavoritesPage),
     },
     {
+      path: '/pets',
+      name: 'pets',
+      component: () => import('@/pages/pets').then((m) => m.PetsPage),
+    },
+    {
       path: '/:pathMatch(.*)*',
       name: 'not-found',
       component: () => import('@/pages/not-found').then((m) => m.NotFoundPage),
