@@ -1,14 +1,15 @@
 import { createRouter, createWebHashHistory } from 'vue-router'
 
-import { HomePage } from '@/pages/home'
+import { BreedsPage } from '@/pages/breeds'
 
 const router = createRouter({
   history: createWebHashHistory(import.meta.env.BASE_URL),
   routes: [
     {
-      path: '/',
-      name: 'home',
-      component: HomePage,
+      path: '/breeds',
+      alias: '/',
+      name: 'breeds',
+      component: BreedsPage,
     },
     {
       path: '/breeds/:id',
