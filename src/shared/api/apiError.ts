@@ -9,3 +9,7 @@ export class ApiError extends Error {
     this.code = code
   }
 }
+
+export function isCanceledError(error: unknown): boolean {
+  return error instanceof ApiError && error.code === 'ERR_CANCELED'
+}
