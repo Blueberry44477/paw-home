@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import { useRoute, RouterLink } from 'vue-router'
+import { useRoute, useRouter, RouterLink } from 'vue-router'
 import { ArrowLeft, HeartHandshake, PawPrint } from '@lucide/vue'
 import { useBreedDetails } from '@/entities/breed'
 import { useBreedGroups } from '@/entities/breed-group'
@@ -14,6 +14,7 @@ import { PageHeader } from '@/shared/ui/page-header'
 import { Skeleton } from '@/shared/ui/skeleton'
 
 const route = useRoute()
+const router = useRouter()
 const breedId = computed(() => String(route.params.id ?? ''))
 
 const { breed, loading, error, retry } = useBreedDetails(breedId)
@@ -26,6 +27,14 @@ const breedGroup = computed(() => {
   return groups.value.find((group) => group.id === breed.value?.groupId) ?? null
 })
 
+function goBack(): void {
+  if (window.history.state?.back) {
+    router.back()
+  } else {
+    void router.push('/breeds')
+  }
+}
+
 function formatRange(min: number, max: number, unit: string): string {
   return min === max ? `${min} ${unit}` : `${min}–${max} ${unit}`
 }
@@ -34,11 +43,9 @@ function formatRange(min: number, max: number, unit: string): string {
 <template>
   <section class="mx-auto max-w-4xl space-y-6 px-4 py-8">
     <div>
-      <Button as-child variant="ghost" size="sm">
-        <RouterLink to="/breeds">
-          <ArrowLeft class="size-4" aria-hidden="true" />
-          Back to Breeds
-        </RouterLink>
+      <Button variant="ghost" size="sm" @click="goBack">
+        <ArrowLeft class="size-4" aria-hidden="true" />
+        Back to Breeds
       </Button>
     </div>
 
