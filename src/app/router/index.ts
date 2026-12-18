@@ -11,6 +11,11 @@ const router = createRouter({
       component: HomePage,
     },
     {
+      path: '/breeds/:id',
+      name: 'breed-details',
+      component: () => import('@/pages/breed-details').then((m) => m.BreedDetailsPage),
+    },
+    {
       path: '/favorites',
       name: 'favorites',
       component: () => import('@/pages/favorites').then((m) => m.FavoritesPage),
