@@ -14,14 +14,14 @@ import { Skeleton } from '@/shared/ui/skeleton'
 
 const favoritesStore = useFavoritesStore()
 
-// каталог вантажимо лише тоді, коли є що показувати
+// Load the catalog only when there is something to show.
 const { breeds, loading, error, retry } = useBreeds({
   fetchAll: true,
   immediate: favoritesStore.favoritesCount > 0,
 })
 const { groups } = useBreedGroups()
 
-// за збереженими id знаходимо самі породи; порядок такий, як їх зберігали
+// Map saved ids to breeds, keeping the order they were saved in.
 const favoriteBreeds = computed(() =>
   favoritesStore.favoriteIds
     .map((id) => breeds.value.find((breed) => breed.id === id))
