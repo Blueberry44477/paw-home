@@ -19,6 +19,8 @@ const breedId = computed(() => String(route.params.id ?? ''))
 const { breed, loading, error, retry } = useBreedDetails(breedId)
 const { groups } = useBreedGroups()
 
+const isNotFound = computed(() => Boolean(error.value?.includes('404')))
+
 const breedGroup = computed(() => {
   if (!breed.value?.groupId) return null
   return groups.value.find((group) => group.id === breed.value?.groupId) ?? null
@@ -34,7 +36,7 @@ function formatRange(min: number, max: number, unit: string): string {
     <div>
       <Button as-child variant="ghost" size="sm">
         <RouterLink to="/breeds">
-          <ArrowLeft class="mr-2 h-4 w-4" />
+          <ArrowLeft class="size-4" aria-hidden="true" />
           Back to Breeds
         </RouterLink>
       </Button>
@@ -51,31 +53,37 @@ function formatRange(min: number, max: number, unit: string): string {
       <Skeleton class="h-32 w-full" />
     </div>
 
-    <ErrorState
-      v-else-if="error"
-      :message="error"
-      @retry="retry"
-    />
-
     <EmptyState
-      v-else-if="!breed"
+      v-else-if="isNotFound || (!error && !breed)"
       title="Breed not found"
       description="We couldn't find a breed with this identifier."
     >
-      <template #action>
+      <template #actions>
         <Button as-child variant="outline">
           <RouterLink to="/breeds">Return to catalog</RouterLink>
         </Button>
       </template>
     </EmptyState>
 
-    <template v-else>
+    <ErrorState
+      v-else-if="error"
+      :message="error"
+      @retry="retry"
+    >
+      <template #actions>
+        <Button as-child variant="outline">
+          <RouterLink to="/breeds">Return to catalog</RouterLink>
+        </Button>
+      </template>
+    </ErrorState>
+
+    <template v-else-if="breed">
       <PageHeader :title="breed.name" :description="breedGroup?.name ?? 'Dog breed overview'">
         <template #actions>
           <ToggleFavoriteButton :breed-id="breed.id" :breed-name="breed.name" />
           <Button as-child>
             <RouterLink :to="{ path: '/applications', query: { target: breed.name } }">
-              <HeartHandshake class="mr-2 h-4 w-4" />
+              <HeartHandshake class="size-4" aria-hidden="true" />
               Apply to Adopt
             </RouterLink>
           </Button>
@@ -87,7 +95,7 @@ function formatRange(min: number, max: number, unit: string): string {
           {{ breed.hypoallergenic ? 'Hypoallergenic' : 'Not hypoallergenic' }}
         </Badge>
         <Badge v-if="breedGroup" variant="outline">
-          <PawPrint class="mr-1 h-3 w-3" />
+          <PawPrint class="size-3" aria-hidden="true" />
           {{ breedGroup.name }}
         </Badge>
       </div>
