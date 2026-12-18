@@ -1,0 +1,136 @@
+<script setup lang="ts">
+import { computed } from 'vue'
+import { useRoute, RouterLink } from 'vue-router'
+import { ArrowLeft, HeartHandshake, PawPrint } from '@lucide/vue'
+import { useBreedDetails } from '@/entities/breed'
+import { useBreedGroups } from '@/entities/breed-group'
+import { ToggleFavoriteButton } from '@/features/toggle-favorite'
+import { Badge } from '@/shared/ui/badge'
+import { Button } from '@/shared/ui/button'
+import { Card, CardContent, CardHeader, CardTitle } from '@/shared/ui/card'
+import { EmptyState } from '@/shared/ui/empty-state'
+import { ErrorState } from '@/shared/ui/error-state'
+import { PageHeader } from '@/shared/ui/page-header'
+import { Skeleton } from '@/shared/ui/skeleton'
+
+const route = useRoute()
+const breedId = computed(() => String(route.params.id ?? ''))
+
+const { breed, loading, error, retry } = useBreedDetails(breedId)
+const { groups } = useBreedGroups()
+
+const breedGroup = computed(() => {
+  if (!breed.value?.groupId) return null
+  return groups.value.find((group) => group.id === breed.value?.groupId) ?? null
+})
+
+function formatRange(min: number, max: number, unit: string): string {
+  return min === max ? `${min} ${unit}` : `${min}–${max} ${unit}`
+}
+</script>
+
+<template>
+  <section class="mx-auto max-w-4xl space-y-6 px-4 py-8">
+    <div>
+      <Button as-child variant="ghost" size="sm">
+        <RouterLink to="/breeds">
+          <ArrowLeft class="mr-2 h-4 w-4" />
+          Back to Breeds
+        </RouterLink>
+      </Button>
+    </div>
+
+    <div v-if="loading" class="space-y-4">
+      <Skeleton class="h-10 w-2/3" />
+      <Skeleton class="h-6 w-1/3" />
+      <div class="grid gap-4 sm:grid-cols-3">
+        <Skeleton class="h-24 w-full" />
+        <Skeleton class="h-24 w-full" />
+        <Skeleton class="h-24 w-full" />
+      </div>
+      <Skeleton class="h-32 w-full" />
+    </div>
+
+    <ErrorState
+      v-else-if="error"
+      :message="error"
+      @retry="retry"
+    />
+
+    <EmptyState
+      v-else-if="!breed"
+      title="Breed not found"
+      description="We couldn't find a breed with this identifier."
+    >
+      <template #action>
+        <Button as-child variant="outline">
+          <RouterLink to="/breeds">Return to catalog</RouterLink>
+        </Button>
+      </template>
+    </EmptyState>
+
+    <template v-else>
+      <PageHeader :title="breed.name" :description="breedGroup?.name ?? 'Dog breed overview'">
+        <template #actions>
+          <ToggleFavoriteButton :breed-id="breed.id" :breed-name="breed.name" />
+          <Button as-child>
+            <RouterLink :to="{ path: '/applications', query: { target: breed.name } }">
+              <HeartHandshake class="mr-2 h-4 w-4" />
+              Apply to Adopt
+            </RouterLink>
+          </Button>
+        </template>
+      </PageHeader>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <Badge :variant="breed.hypoallergenic ? 'default' : 'secondary'">
+          {{ breed.hypoallergenic ? 'Hypoallergenic' : 'Not hypoallergenic' }}
+        </Badge>
+        <Badge v-if="breedGroup" variant="outline">
+          <PawPrint class="mr-1 h-3 w-3" />
+          {{ breedGroup.name }}
+        </Badge>
+      </div>
+
+      <div class="grid gap-4 sm:grid-cols-3">
+        <Card>
+          <CardHeader class="pb-2">
+            <CardTitle class="text-sm font-medium text-muted-foreground">Lifespan</CardTitle>
+          </CardHeader>
+          <CardContent class="text-lg font-semibold">
+            {{ formatRange(breed.lifeExpectancy.min, breed.lifeExpectancy.max, 'years') }}
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader class="pb-2">
+            <CardTitle class="text-sm font-medium text-muted-foreground">Male Weight</CardTitle>
+          </CardHeader>
+          <CardContent class="text-lg font-semibold">
+            {{ formatRange(breed.maleWeight.min, breed.maleWeight.max, 'kg') }}
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader class="pb-2">
+            <CardTitle class="text-sm font-medium text-muted-foreground">Female Weight</CardTitle>
+          </CardHeader>
+          <CardContent class="text-lg font-semibold">
+            {{ formatRange(breed.femaleWeight.min, breed.femaleWeight.max, 'kg') }}
+          </CardContent>
+        </Card>
+      </div>
+
+      <Card>
+        <CardHeader>
+          <CardTitle>About the Breed</CardTitle>
+        </CardHeader>
+        <CardContent>
+          <p class="leading-relaxed text-muted-foreground">
+            {{ breed.description || 'No description available for this breed.' }}
+          </p>
+        </CardContent>
+      </Card>
+    </template>
+  </section>
+</template>

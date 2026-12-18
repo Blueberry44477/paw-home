@@ -11,6 +11,11 @@ const router = createRouter({
       component: HomePage,
     },
     {
+      path: '/breeds/:id',
+      name: 'breed-details',
+      component: () => import('@/pages/breed-details').then((m) => m.BreedDetailsPage),
+    },
+    {
       path: '/:pathMatch(.*)*',
       name: 'not-found',
       component: () => import('@/pages/not-found').then((m) => m.NotFoundPage),
