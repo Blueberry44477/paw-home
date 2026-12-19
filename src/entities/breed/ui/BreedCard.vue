@@ -57,7 +57,7 @@ const weightLabel = computed(() => {
         </div>
       </div>
 
-      <CardTitle class="text-lg leading-snug font-bold tracking-tight">
+      <CardTitle class="text-lg leading-snug font-bold tracking-tight sm:text-xl">
         {{ breed.name }}
       </CardTitle>
     </CardHeader>
@@ -67,21 +67,21 @@ const weightLabel = computed(() => {
         {{ breed.description || 'No description available for this breed.' }}
       </p>
 
-      <dl class="grid grid-cols-2 gap-2 rounded-xl bg-muted/70 p-3 text-xs">
+      <dl class="grid grid-cols-2 gap-3 rounded-xl bg-muted/70 p-3">
         <div class="space-y-0.5">
-          <dt class="flex items-center gap-1 text-muted-foreground">
+          <dt class="flex items-center gap-1 text-xs text-muted-foreground">
             <HeartPulse class="size-3.5 shrink-0" aria-hidden="true" />
             <span>Lifespan</span>
           </dt>
-          <dd class="font-semibold text-foreground">{{ lifespanLabel }}</dd>
+          <dd class="text-sm font-semibold text-foreground">{{ lifespanLabel }}</dd>
         </div>
 
         <div class="space-y-0.5">
-          <dt class="flex items-center gap-1 text-muted-foreground">
+          <dt class="flex items-center gap-1 text-xs text-muted-foreground">
             <Scale class="size-3.5 shrink-0" aria-hidden="true" />
             <span>Weight</span>
           </dt>
-          <dd class="font-semibold text-foreground">{{ weightLabel }}</dd>
+          <dd class="text-sm font-semibold text-foreground">{{ weightLabel }}</dd>
         </div>
       </dl>
     </CardContent>

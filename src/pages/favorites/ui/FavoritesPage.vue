@@ -36,9 +36,7 @@ function groupName(groupId: string | null): string | null {
 <template>
   <main class="mx-auto max-w-6xl space-y-6 px-4 py-8">
     <PageHeader
-      eyebrow="Saved"
       title="Favorites"
-      description="Breeds you saved. They stay here after a page reload."
     />
 
     <EmptyState

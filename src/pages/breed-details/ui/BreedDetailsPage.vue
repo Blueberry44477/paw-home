@@ -102,46 +102,46 @@ function formatRange(min: number, max: number, unit: string): string {
           {{ breed.hypoallergenic ? 'Hypoallergenic' : 'Not hypoallergenic' }}
         </Badge>
         <Badge v-if="breedGroup" variant="outline">
-          <PawPrint class="size-3" aria-hidden="true" />
-          {{ breedGroup.name }}
+          <PawPrint aria-hidden="true" />
+          <span>{{ breedGroup.name }}</span>
         </Badge>
       </div>
 
       <div class="grid gap-4 sm:grid-cols-3">
-        <Card>
-          <CardHeader class="pb-2">
+        <Card class="gap-2 py-5">
+          <CardHeader class="pb-0">
             <CardTitle class="text-sm font-medium text-muted-foreground">Lifespan</CardTitle>
           </CardHeader>
-          <CardContent class="text-lg font-semibold">
+          <CardContent class="text-2xl font-bold tracking-tight">
             {{ formatRange(breed.lifeExpectancy.min, breed.lifeExpectancy.max, 'years') }}
           </CardContent>
         </Card>
 
-        <Card>
-          <CardHeader class="pb-2">
+        <Card class="gap-2 py-5">
+          <CardHeader class="pb-0">
             <CardTitle class="text-sm font-medium text-muted-foreground">Male Weight</CardTitle>
           </CardHeader>
-          <CardContent class="text-lg font-semibold">
+          <CardContent class="text-2xl font-bold tracking-tight">
             {{ formatRange(breed.maleWeight.min, breed.maleWeight.max, 'kg') }}
           </CardContent>
         </Card>
 
-        <Card>
-          <CardHeader class="pb-2">
+        <Card class="gap-2 py-5">
+          <CardHeader class="pb-0">
             <CardTitle class="text-sm font-medium text-muted-foreground">Female Weight</CardTitle>
           </CardHeader>
-          <CardContent class="text-lg font-semibold">
+          <CardContent class="text-2xl font-bold tracking-tight">
             {{ formatRange(breed.femaleWeight.min, breed.femaleWeight.max, 'kg') }}
           </CardContent>
         </Card>
       </div>
 
-      <Card>
+      <Card class="gap-3">
         <CardHeader>
-          <CardTitle>About the Breed</CardTitle>
+          <CardTitle class="text-xl font-bold">About the Breed</CardTitle>
         </CardHeader>
         <CardContent>
-          <p class="leading-relaxed text-muted-foreground">
+          <p class="text-base leading-relaxed text-muted-foreground">
             {{ breed.description || 'No description available for this breed.' }}
           </p>
         </CardContent>

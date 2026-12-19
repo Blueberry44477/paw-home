@@ -44,11 +44,11 @@ const emit = defineEmits<{
           {{ eyebrow }}
         </p>
 
-        <h1 class="text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
+        <h1 class="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
           {{ title }}
         </h1>
 
-        <p v-if="description" class="max-w-2xl text-sm text-muted-foreground">
+        <p v-if="description" class="max-w-2xl text-base leading-relaxed text-muted-foreground">
           {{ description }}
         </p>
 

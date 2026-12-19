@@ -73,7 +73,7 @@ function goToPage(target: number): void {
     <Button
       type="button"
       variant="outline"
-      size="sm"
+      class="min-h-11 px-4 sm:min-h-9 sm:px-3"
       :disabled="disabled || isFirstPage"
       aria-label="Previous page"
       @click="goToPage(page - 1)"
@@ -82,11 +82,11 @@ function goToPage(target: number): void {
       <span>Previous</span>
     </Button>
 
-    <span class="text-xs font-medium text-muted-foreground sm:hidden">
+    <span class="text-sm font-medium text-muted-foreground sm:hidden">
       Page {{ page }} of {{ totalPages }}
     </span>
 
-    <div class="hidden items-center gap-1 sm:flex">
+    <div class="hidden items-center gap-1.5 sm:flex">
       <template v-for="(item, index) in pageItems" :key="`${item}-${index}`">
         <span
           v-if="item === 'ellipsis'"
@@ -98,7 +98,7 @@ function goToPage(target: number): void {
         <Button
           v-else
           type="button"
-          size="icon-sm"
+          size="icon"
           :variant="item === page ? 'default' : 'outline'"
           :disabled="disabled"
           :aria-current="item === page ? 'page' : undefined"
@@ -113,7 +113,7 @@ function goToPage(target: number): void {
     <Button
       type="button"
       variant="outline"
-      size="sm"
+      class="min-h-11 px-4 sm:min-h-9 sm:px-3"
       :disabled="disabled || isLastPage"
       aria-label="Next page"
       @click="goToPage(page + 1)"
