@@ -3,7 +3,7 @@
 **PawHome** is a Pet Adoption single-page application built with Vue 3, TypeScript, Pinia, Vue Router, Tailwind CSS v4, and Feature-Sliced Design (FSD). Users can browse dog breeds from **Dog API v2**, filter by breed group, search with debounce, sort, view detailed breed profiles, save favorites, manage custom pet adoption listings (CRUD), and submit adoption applications.
 
 - **Live Demo:** [https://blueberry44477.github.io/paw-home/](https://blueberry44477.github.io/paw-home/)
-
+- **Project:** https://github.com/users/Blueberry44477/projects/1
 ---
 
 ## Team & Responsibilities
