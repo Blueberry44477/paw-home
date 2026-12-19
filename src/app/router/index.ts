@@ -27,6 +27,11 @@ const router = createRouter({
       component: () => import('@/pages/applications').then((m) => m.ApplicationsPage),
     },
     {
+      path: '/pets',
+      name: 'pets',
+      component: () => import('@/pages/pets').then((m) => m.PetsPage),
+    },
+    {
       path: '/:pathMatch(.*)*',
       name: 'not-found',
       component: () => import('@/pages/not-found').then((m) => m.NotFoundPage),
