@@ -4,19 +4,17 @@ import { createMemoryHistory, createRouter } from 'vue-router'
 import { mount } from '@vue/test-utils'
 
 import App from '@/app/App.vue'
-import { HomePage } from '@/pages/home'
 
 describe('App', () => {
-  it('mounts and renders layout shell with home route', async () => {
+  it('mounts and renders layout shell with active route', async () => {
     const pinia = createPinia()
     const router = createRouter({
       history: createMemoryHistory(),
       routes: [
-        { path: '/', component: HomePage },
-        { path: '/breeds', component: { template: '<div />' } },
-        { path: '/pets', component: { template: '<div />' } },
-        { path: '/favorites', component: { template: '<div />' } },
-        { path: '/applications', component: { template: '<div />' } },
+        { path: '/breeds', alias: '/', component: { template: '<main>Breeds Catalog</main>' } },
+        { path: '/pets', component: { template: '<main>Pets</main>' } },
+        { path: '/favorites', component: { template: '<main>Favorites</main>' } },
+        { path: '/applications', component: { template: '<main>Applications</main>' } },
       ],
     })
 
@@ -32,5 +30,6 @@ describe('App', () => {
     expect(wrapper.find('header').exists()).toBe(true)
     expect(wrapper.find('footer').exists()).toBe(true)
     expect(wrapper.text()).toContain('PawHome')
+    expect(wrapper.text()).toContain('Breeds Catalog')
   })
 })
