@@ -19,6 +19,7 @@
   },
   "dependencies": {
     "@lucide/vue": "^1.94.0",
+    "@vee-validate/zod": "^4.15.1",
     "@vueuse/core": "^15.1.0",
     "axios": "^1.22.0",
     "class-variance-authority": "^0.7.1",
@@ -26,9 +27,11 @@
     "pinia": "^4.0.3",
     "pinia-plugin-persistedstate": "^4.7.1",
     "reka-ui": "^2.12.0",
+    "vee-validate": "^4.15.1",
     "vue": "^3.5.42",
     "vue-router": "^5.3.1",
-    "vue-sonner": "^2.0.9"
+    "vue-sonner": "^2.0.9",
+    "zod": "^3.25.76"
   },
   "devDependencies": {
     "@commitlint/cli": "^21.3.0",
