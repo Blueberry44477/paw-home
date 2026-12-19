@@ -11,7 +11,17 @@ import { AppHeader } from '@/widgets/header'
     <AppHeader />
 
     <div class="flex-1">
-      <RouterView />
+      <RouterView v-slot="{ Component, route }">
+        <Transition
+          mode="out-in"
+          enter-active-class="transition-opacity duration-150 ease-out"
+          enter-from-class="opacity-0"
+          leave-active-class="transition-opacity duration-100 ease-in"
+          leave-to-class="opacity-0"
+        >
+          <component :is="Component" :key="route.path" />
+        </Transition>
+      </RouterView>
     </div>
 
     <footer class="border-t border-border bg-card/60">

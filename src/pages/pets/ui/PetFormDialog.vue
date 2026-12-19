@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, ref } from 'vue'
 
 import type { AdoptionPet } from '@/entities/pet'
 import { PetListingForm } from '@/features/manage-pet-listing'
@@ -19,12 +19,18 @@ interface Props {
 const props = defineProps<Props>()
 const open = defineModel<boolean>('open', { required: true })
 
+const formRef = ref<InstanceType<typeof PetListingForm> | null>(null)
+
 const title = computed(() => (props.pet ? `Edit ${props.pet.name}` : 'Add a pet'))
 const description = computed(() =>
   props.pet
     ? 'Update the listing details. Changes are saved on this device.'
     : 'Create a listing so people can apply to adopt this pet.',
 )
+
+defineExpose({
+  isDirty: computed(() => Boolean(open.value && formRef.value?.isDirty)),
+})
 </script>
 
 <template>
@@ -36,7 +42,7 @@ const description = computed(() =>
         <DialogDescription>{{ description }}</DialogDescription>
       </DialogHeader>
 
-      <PetListingForm :pet="pet" @saved="open = false" @cancel="open = false" />
+      <PetListingForm ref="formRef" :pet="pet" @saved="open = false" @cancel="open = false" />
     </DialogContent>
   </Dialog>
 </template>

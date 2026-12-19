@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { computed } from 'vue'
-import { useRoute } from 'vue-router'
+import { computed, ref } from 'vue'
+import { onBeforeRouteLeave, useRoute } from 'vue-router'
 import { FileText, Trash2 } from '@lucide/vue'
 import { toast } from 'vue-sonner'
 
@@ -12,6 +12,14 @@ import { PageHeader } from '@/shared/ui/page-header'
 
 const route = useRoute()
 const applicationsStore = useApplicationsStore()
+const applicationFormRef = ref<InstanceType<typeof ApplicationForm> | null>(null)
+
+onBeforeRouteLeave(() => {
+  if (applicationFormRef.value?.isDirty) {
+    return window.confirm('You have unsaved changes in your application. Leave this page?')
+  }
+  return true
+})
 
 const initialTarget = computed(() => {
   const raw = route.query.target
@@ -37,7 +45,7 @@ function handleRemove(id: string, target: string): void {
 
     <div class="grid gap-8 lg:grid-cols-12 lg:items-start">
       <div class="lg:col-span-7">
-        <ApplicationForm :initial-target="initialTarget" />
+        <ApplicationForm ref="applicationFormRef" :initial-target="initialTarget" />
       </div>
 
       <div class="space-y-4 lg:col-span-5">
