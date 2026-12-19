@@ -11,7 +11,7 @@
 | Member | Role & FSD Slices / Features |
 | --- | --- |
 | **[@Blueberry44477](https://github.com/Blueberry44477)** | Team Lead — project skeleton (FSD, Axios client, Husky, commitlint, CI & GitHub Pages deploy), theme tokens & Pinia persistence (`app/providers`), shared UI (`EmptyState`, `ErrorState`, `PaginationBar`, `PageHeader`), `entities/breed` & `entities/breed-group` (DTOs, mappers, repositories, composables, `BreedCard`), `entities/pet` & `entities/application` stores & cards, mobile-first `widgets/header`, `widgets/breed-list` & `pages/breeds` |
-| **[@issakeR](https://github.com/issakeR)** | Shared composables & adapters (`useDebouncedRef`, `useQuerySync`, Zod v4 `toTypedSchema`), catalog controls (`features/search-breeds`, `features/filter-by-group`, `features/sort-breeds`), `pages/favorites` with `<TransitionGroup>`, `features/manage-pet-listing` (VeeValidate + Zod form), and `pages/pets` full CRUD workflow with dialogs & unit tests |
+| **[@issakeR](https://github.com/issakeR-33)** | Shared composables & adapters (`useDebouncedRef`, `useQuerySync`, Zod v4 `toTypedSchema`), catalog controls (`features/search-breeds`, `features/filter-by-group`, `features/sort-breeds`), `pages/favorites` with `<TransitionGroup>`, `features/manage-pet-listing` (VeeValidate + Zod form), and `pages/pets` full CRUD workflow with dialogs & unit tests |
 | **[@rotaralex](https://github.com/rotaralex)** | Theme toggle (`features/toggle-theme`), favorites toggle (`features/toggle-favorite`), dynamic breed details (`pages/breed-details`), adoption applications form & page (`features/submit-application`, `pages/applications`), and router enhancements (`route.meta` page titles, route `<Transition>`, and unsaved-form `onBeforeRouteLeave` guards) |
 
 ---
