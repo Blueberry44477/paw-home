@@ -29,7 +29,7 @@ function handleRemove(id: string, target: string): void {
 </script>
 
 <template>
-  <section class="mx-auto max-w-5xl space-y-8 px-4 py-8">
+  <main class="mx-auto max-w-6xl space-y-6 px-4 py-8">
     <PageHeader
       title="Adoption Applications"
       description="Submit a new adoption request or manage your existing applications."
@@ -82,5 +82,5 @@ function handleRemove(id: string, target: string): void {
         </div>
       </div>
     </div>
-  </section>
+  </main>
 </template>

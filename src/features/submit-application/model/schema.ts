@@ -1,4 +1,4 @@
-import { toTypedSchema } from '@vee-validate/zod'
+import { toTypedSchema } from '@/shared/lib'
 import { z } from 'zod'
 
 import type { HomeType } from '@/entities/application'
