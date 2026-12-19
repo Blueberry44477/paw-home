@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { watch } from 'vue'
+import { computed, watch } from 'vue'
 import { useForm } from 'vee-validate'
 import { Loader2, Send } from '@lucide/vue'
 import { toast } from 'vue-sonner'
@@ -35,17 +35,19 @@ const emit = defineEmits<{
 
 const applicationsStore = useApplicationsStore()
 
-const { defineField, errors, handleSubmit, isSubmitting, resetForm, setFieldValue } = useForm({
-  validationSchema: applicationSchema,
-  initialValues: {
-    applicantName: '',
-    email: '',
-    phone: '',
-    target: props.initialTarget,
-    homeType: 'apartment' as HomeType,
-    message: '',
+const { defineField, errors, handleSubmit, isSubmitting, meta, resetForm, setFieldValue } = useForm(
+  {
+    validationSchema: applicationSchema,
+    initialValues: {
+      applicantName: '',
+      email: '',
+      phone: '',
+      target: props.initialTarget,
+      homeType: 'apartment' as HomeType,
+      message: '',
+    },
   },
-})
+)
 
 const [applicantName, applicantNameAttrs] = defineField('applicantName')
 const [email, emailAttrs] = defineField('email')
@@ -91,6 +93,10 @@ const onSubmit = handleSubmit(async (values) => {
   })
 
   emit('submitted')
+})
+
+defineExpose({
+  isDirty: computed(() => meta.value.dirty),
 })
 </script>
 

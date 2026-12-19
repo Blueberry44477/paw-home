@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
-import { RouterLink } from 'vue-router'
+import { onBeforeRouteLeave, RouterLink } from 'vue-router'
 import { toast } from 'vue-sonner'
 import { PawPrint, Pencil, Plus, Trash2 } from '@lucide/vue'
 
@@ -41,6 +41,14 @@ const activeFilterLabel = computed(
 
 const isFormOpen = ref(false)
 const editingPet = ref<AdoptionPet | null>(null)
+const petFormDialogRef = ref<InstanceType<typeof PetFormDialog> | null>(null)
+
+onBeforeRouteLeave(() => {
+  if (petFormDialogRef.value?.isDirty) {
+    return window.confirm('You have unsaved changes in the pet form. Leave this page?')
+  }
+  return true
+})
 
 function openCreate(): void {
   editingPet.value = null
@@ -169,7 +177,7 @@ function confirmDelete(): void {
       </li>
     </TransitionGroup>
 
-    <PetFormDialog v-model:open="isFormOpen" :pet="editingPet" />
+    <PetFormDialog ref="petFormDialogRef" v-model:open="isFormOpen" :pet="editingPet" />
     <DeletePetDialog v-model:open="isDeleteOpen" :pet="deletingPet" @confirm="confirmDelete" />
   </main>
 </template>
